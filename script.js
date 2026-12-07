@@ -17,74 +17,59 @@ const employeeCount = document.getElementById('employeeCount');
 const resultMessage = document.getElementById('resultMessage');
 const clearFilters = document.getElementById('clearFilters');
 
-// filter() returns only employees matching both entered name filters.
-const filterWorkers = () => {
-    const firstName = firstNameFilter.value.trim().toLowerCase();
-    const lastName = lastNameFilter.value.trim().toLowerCase();
-
-    return workers.filter((worker) => {
-        const matchesFirstName = worker.firstName.toLowerCase().includes(firstName);
-        const matchesLastName = worker.lastName.toLowerCase().includes(lastName);
-
-        return matchesFirstName && matchesLastName;
-    });
-};
-
-// forEach() creates and displays each employee row in the browser.
-const displayWorkers = (employeeList) => {
-    display.replaceChildren();
+// This function displays the employees in the table.
+const displayWorker = (employeeList) => {
+    display.innerHTML = '';
 
     if (employeeList.length === 0) {
-        const row = document.createElement('tr');
-        const cell = document.createElement('td');
-        cell.colSpan = 6;
-        cell.className = 'empty-state';
-        cell.textContent = 'No employees match your search.';
-        row.appendChild(cell);
-        display.appendChild(row);
+        display.innerHTML = '<tr><td colspan="6" class="empty-state">No employees match your search.</td></tr>';
     } else {
-        employeeList.forEach((worker, index) => {
-            const row = document.createElement('tr');
-            const values = [
-                index + 1,
-                worker.firstName,
-                worker.lastName,
-                worker.email,
-                worker.age,
-                worker.salary.toLocaleString()
-            ];
-
-            values.forEach((value) => {
-                const cell = document.createElement('td');
-                cell.textContent = value;
-                row.appendChild(cell);
-            });
-
-            display.appendChild(row);
+        employeeList.map((element, index) => {
+            display.innerHTML += `
+                <tr>
+                    <th>${index + 1}</th>
+                    <td>${element.firstName}</td>
+                    <td>${element.lastName}</td>
+                    <td>${element.email}</td>
+                    <td>${element.age}</td>
+                    <td>${element.salary.toLocaleString()}</td>
+                </tr>
+            `;
         });
     }
 
-    // Show the result summary on the webpage instead of relying on console output.
-    employeeCount.textContent = `${employeeList.length} of ${workers.length} employees`;
-    resultMessage.textContent = employeeList.length === workers.length
-        ? 'Showing all employees.'
-        : `Showing ${employeeList.length} matching employee(s).`;
+    employeeCount.innerHTML = `${employeeList.length} of ${workers.length} employees`;
+
+    if (employeeList.length === workers.length) {
+        resultMessage.innerHTML = 'Showing all employees.';
+    } else {
+        resultMessage.innerHTML = `Showing ${employeeList.length} matching employee(s).`;
+    }
 };
 
-// Re-run the filter and refresh the browser table whenever either field changes.
-const updateDisplay = () => {
-    const filteredWorkers = filterWorkers();
-    displayWorkers(filteredWorkers);
+// This function filters employees by first name and last name.
+const filterWorker = () => {
+    const firstName = firstNameFilter.value.toLowerCase();
+    const lastName = lastNameFilter.value.toLowerCase();
+
+    const filteredWorkers = workers.filter((element) => {
+        return element.firstName.toLowerCase().includes(firstName) &&
+            element.lastName.toLowerCase().includes(lastName);
+    });
+
+    displayWorker(filteredWorkers);
 };
 
-firstNameFilter.addEventListener('input', updateDisplay);
-lastNameFilter.addEventListener('input', updateDisplay);
+// Run the filter when someone types in either input field.
+firstNameFilter.onkeyup = filterWorker;
+lastNameFilter.onkeyup = filterWorker;
 
-clearFilters.addEventListener('click', () => {
+// Clear both input fields and show all employees again.
+clearFilters.onclick = () => {
     firstNameFilter.value = '';
     lastNameFilter.value = '';
-    updateDisplay();
-});
+    displayWorker(workers);
+};
 
-// Display all employee records when the page first loads.
-displayWorkers(workers);
+// Display all employees when the page loads.
+displayWorker(workers);
