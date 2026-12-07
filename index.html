@@ -3,167 +3,140 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Employee Directory</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <meta name="description" content="A simple employee directory demonstrating JavaScript higher-order functions.">
+  <title>Employee Directory | JavaScript Practice</title>
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
-      --card-bg: rgba(30, 41, 59, 0.75);
-      --header-bg: rgba(15, 23, 42, 0.85);
-      --border-color: rgba(255, 255, 255, 0.1);
-      --hover-bg: rgba(99, 102, 241, 0.15);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --accent: #818cf8;
+      color-scheme: dark;
+      --page: #0b1120;
+      --surface: #111c31;
+      --surface-soft: #17243b;
+      --border: #293953;
+      --text: #f1f5f9;
+      --muted: #9aabc2;
+      --accent: #a5b4fc;
+      --green: #6ee7b7;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-gradient);
-      color: var(--text-primary);
+      margin: 0;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 3rem 1.5rem;
+      padding: 48px 20px;
+      background: radial-gradient(circle at top left, #202c50 0, transparent 38%), var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-
-    .container {
-      width: 100%;
-      max-width: 1100px;
-      background: var(--card-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-      overflow: hidden;
+    .container { width: min(100%, 1100px); margin: 0 auto; }
+    .intro { margin-bottom: 28px; }
+    .eyebrow {
+      color: var(--accent); font-size: .75rem; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
     }
-
-    .table-header-bar {
-      padding: 1.5rem 2rem;
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    h1 { margin: 10px 0 8px; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.045em; }
+    .intro p { margin: 0; color: var(--muted); line-height: 1.6; }
+    .panel {
+      overflow: hidden; border: 1px solid var(--border); border-radius: 18px;
+      background: rgba(17, 28, 49, .94); box-shadow: 0 24px 70px rgba(0,0,0,.28);
     }
-
-    .table-header-bar h1 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+    .panel-heading {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 22px 24px; border-bottom: 1px solid var(--border);
     }
-
-    .table-header-bar span {
-      font-size: 0.85rem;
-      color: var(--accent);
-      background: rgba(129, 140, 248, 0.12);
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      font-weight: 500;
+    .panel-heading h2 { margin: 0; font-size: 1.05rem; }
+    .live {
+      padding: 6px 11px; border-radius: 999px; background: rgba(110,231,183,.1);
+      color: var(--green); font-size: .75rem; font-weight: 700;
     }
-
-    .table-wrapper {
-      width: 100%;
-      overflow-x: auto;
+    .filters { display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; padding: 22px 24px; }
+    .field label { display: block; margin-bottom: 8px; color: var(--muted); font-size: .8rem; font-weight: 600; }
+    .field input {
+      width: 100%; min-height: 44px; padding: 0 13px; border: 1px solid var(--border);
+      border-radius: 9px; outline: none; background: var(--page); color: var(--text); font: inherit;
     }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
+    .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(165,180,252,.12); }
+    button {
+      align-self: end; min-height: 44px; padding: 0 18px; border: 0; border-radius: 9px;
+      background: #6366f1; color: white; font: inherit; font-weight: 650; cursor: pointer;
     }
-
-    thead {
-      background: var(--header-bg);
+    button:hover { background: #818cf8; }
+    .result-bar {
+      display: flex; justify-content: space-between; gap: 12px; padding: 0 24px 18px;
+      color: var(--muted); font-size: .85rem;
     }
-
+    #resultMessage { color: var(--accent); }
+    .table-wrapper { overflow-x: auto; border-top: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    thead { background: var(--surface-soft); }
+    th, td { padding: 15px 18px; white-space: nowrap; }
     th {
-      padding: 1rem 1.5rem;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-secondary);
-      border-bottom: 1px solid var(--border-color);
-      white-space: nowrap;
+      color: var(--muted); font-size: .72rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
     }
-
-    tbody tr {
-      border-bottom: 1px solid var(--border-color);
-      transition: background-color 0.2s ease, transform 0.15s ease;
-    }
-
-    tbody tr:last-child {
-      border-bottom: none;
-    }
-
-    tbody tr:nth-child(even) {
-      background-color: rgba(255, 255, 255, 0.02);
-    }
-
-    tbody tr:hover {
-      background-color: var(--hover-bg);
-    }
-
-    td {
-      padding: 1rem 1.5rem;
-      font-size: 0.925rem;
-      color: var(--text-primary);
-      white-space: nowrap;
-    }
-
-    /* Styling specific columns automatically */
-    td:first-child {
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
-    td:nth-child(4) {
-      color: var(--accent);
-    }
-
-    td:last-child {
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: #34d399;
+    td { border-top: 1px solid rgba(41,57,83,.65); font-size: .9rem; }
+    tbody tr:hover { background: rgba(165,180,252,.06); }
+    td:first-child { color: var(--muted); }
+    td:nth-child(4) { color: var(--accent); }
+    td:last-child { color: var(--green); font-weight: 650; font-variant-numeric: tabular-nums; }
+    .empty-state { padding: 30px 18px; color: var(--muted); text-align: center; }
+    .note { margin: 16px 4px 0; color: var(--muted); font-size: .8rem; line-height: 1.6; }
+    @media (max-width: 640px) {
+      body { padding: 30px 12px; }
+      .filters { grid-template-columns: 1fr; padding: 18px; }
+      .panel-heading { padding: 18px; }
+      .result-bar { padding: 0 18px 16px; flex-direction: column; }
+      th, td { padding: 13px 14px; }
     }
   </style>
 </head>
 <body>
+  <main class="container">
+    <header class="intro">
+      <span class="eyebrow">JavaScript practice</span>
+      <h1>Employee Directory</h1>
+      <p>View employee records and practise filtering arrays with JavaScript.</p>
+    </header>
 
-  <div class="container">
-    <div class="table-header-bar">
-      <h1>Employee Records</h1>
-      <span>Live Data</span>
-    </div>
+    <section class="panel" aria-labelledby="recordsTitle">
+      <div class="panel-heading">
+        <h2 id="recordsTitle">Employee records</h2>
+        <span class="live">Live data</span>
+      </div>
 
-    <div class="table-wrapper">
-      <table>
-        <thead>
-          <tr>
-            <th>S/N</th>
-            <th>First Name</th>
-            <th>Last Name</th>
-            <th>Email</th>
-            <th>Age</th>
-            <th>Salary</th>
-          </tr>
-        </thead>
-        <tbody id="display">
-        </tbody>
-      </table>
-    </div>
-  </div>
+      <div class="filters">
+        <div class="field">
+          <label for="firstNameFilter">Filter by first name</label>
+          <input id="firstNameFilter" type="search" placeholder="e.g. John" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="lastNameFilter">Filter by last name</label>
+          <input id="lastNameFilter" type="search" placeholder="e.g. Doe" autocomplete="off">
+        </div>
+        <button id="clearFilters" type="button">Clear filters</button>
+      </div>
 
+      <div class="result-bar" aria-live="polite">
+        <span id="resultMessage">Showing all employees.</span>
+        <span id="employeeCount"></span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>S/N</th>
+              <th>First name</th>
+              <th>Last name</th>
+              <th>Email</th>
+              <th>Age</th>
+              <th>Salary</th>
+            </tr>
+          </thead>
+          <tbody id="display"></tbody>
+        </table>
+      </div>
+    </section>
+    <p class="note">This page uses JavaScript array methods to filter employee records and display the results in the browser.</p>
+  </main>
   <script src="script.js"></script>
 </body>
 </html>
