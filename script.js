@@ -112,10 +112,9 @@ const filterWorker=()=>{
 
 filterWorker()
 
-const sumSalary=()=>{
-    workers.reduce(()=>{
-        
-    })
+const sumSalary =() => {
+   const total = workers.reduce((a , x)=>{ return x.salary + a },0)
+   console.log(total);
 }
-
+sumSalary()
 displayWorker();
