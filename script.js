@@ -102,4 +102,16 @@ const workers = [
         });
     };
 
+const filterWorker=()=>{
+    const lessThanOther= workers.filter((element,index)=>{
+        return element <= 450000
+    })
+    console.log(lessThanOther);
+    
+}
+
+filterWorker()
+
+
+
 displayWorker();
