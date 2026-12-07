@@ -5,7 +5,7 @@ const workers = [
         age: 30, 
         email: 'john.doe@example.com', 
         age: 30, 
-        salary: 50000
+        salary: 500000
     },
     {
         firstName: 'Jane', 
@@ -13,7 +13,7 @@ const workers = [
         age: 25, 
         email: 'jane.smith@example.com', 
         age: 25, 
-        salary: 45000
+        salary: 450000
     },
     {
         firstName: 'Bob', 
@@ -21,7 +21,7 @@ const workers = [
         age: 35, 
         email: 'bob.johnson@example.com', 
         age: 35, 
-        salary: 60000
+        salary: 600000
     },
     {
         firstName: 'Alice', 
@@ -29,7 +29,7 @@ const workers = [
         age: 28, 
         email: 'alice.williams@example.com', 
         age: 28, 
-        salary: 40000
+        salary: 400000
     },
     {
         firstName: 'Charlie', 
@@ -37,7 +37,7 @@ const workers = [
         age: 32, 
         email: 'charlie.brown@example.com', 
         age: 32, 
-        salary: 42000
+        salary: 420000
     },
     {
         firstName: 'David', 
@@ -45,7 +45,7 @@ const workers = [
         age: 29, 
         email: 'david.davis@example.com', 
         age: 29, 
-        salary: 55000
+        salary: 550000
     },
     {
         firstName: 'Eva',
@@ -53,7 +53,7 @@ const workers = [
         age: 27,
         email: 'eva.miller@example.com', 
         age: 27, 
-        salary: 48000
+        salary: 480000
     },
     {
         firstName: 'Frank',
@@ -61,7 +61,7 @@ const workers = [
         age: 31,
         email: 'frank.wilson@example.com',
         age: 31,
-        salary: 52000
+        salary: 520000
     },
     {
         firstName: 'Grace',
@@ -69,7 +69,7 @@ const workers = [
         age: 26,
         email: 'grace.moore@example.com',
         age: 26,
-        salary: 45000
+        salary: 450000
     }
 ];
 
@@ -103,8 +103,8 @@ const workers = [
     };
 
 const filterWorker=()=>{
-    const lessThanOther= workers.filter((element,index)=>{
-        return element <= 450000
+    const lessThanOther= workers.filter((element,salary)=>{
+        return element.salary <= 450000
     })
     console.log(lessThanOther);
     
