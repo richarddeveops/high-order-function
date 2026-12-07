@@ -112,6 +112,10 @@ const filterWorker=()=>{
 
 filterWorker()
 
-
+const sumSalary=()=>{
+    workers.reduce(()=>{
+        
+    })
+}
 
 displayWorker();
