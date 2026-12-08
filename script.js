@@ -16,6 +16,11 @@ const lastNameFilter = document.getElementById('lastNameFilter');
 const employeeCount = document.getElementById('employeeCount');
 const resultMessage = document.getElementById('resultMessage');
 const clearFilters = document.getElementById('clearFilters');
+const sortAgeBtn = document.getElementById('sortAgeBtn');
+const sortSalaryBtn = document.getElementById('sortSalaryBtn');
+
+let sortBy = '';
+let sortDirection = 1;
 const lowSalaryBtn = document.getElementById('lowSalaryBtn');
 
 // Calculate total salary using reduce()
@@ -59,6 +64,12 @@ const filterWorker = () => {
                element.lastName.toLowerCase().includes(lastName);
     });
 
+    if (sortBy === 'age') {
+        filteredWorkers.sort((a, b) => (a.age - b.age) * sortDirection);
+    } else if (sortBy === 'salary') {
+        filteredWorkers.sort((a, b) => (a.salary - b.salary) * sortDirection);
+    }
+
     displayWorker(filteredWorkers);
 };
 
@@ -73,9 +84,35 @@ if (lowSalaryBtn) {
 firstNameFilter.onkeyup = filterWorker;
 lastNameFilter.onkeyup = filterWorker;
 
+// Sort employees by age. Click again to reverse the order.
+sortAgeBtn.onclick = () => {
+    if (sortBy === 'age') {
+        sortDirection = sortDirection * -1;
+    } else {
+        sortBy = 'age';
+        sortDirection = 1;
+    }
+
+    filterWorker();
+};
+
+// Sort employees by salary. Click again to reverse the order.
+sortSalaryBtn.onclick = () => {
+    if (sortBy === 'salary') {
+        sortDirection = sortDirection * -1;
+    } else {
+        sortBy = 'salary';
+        sortDirection = 1;
+    }
+
+    filterWorker();
+};
+
 clearFilters.onclick = () => {
     firstNameFilter.value = '';
     lastNameFilter.value = '';
+    sortBy = '';
+    sortDirection = 1;
     displayWorker(workers);
 };
 
