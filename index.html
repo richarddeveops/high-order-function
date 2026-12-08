@@ -3,57 +3,134 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A simple employee directory demonstrating JavaScript higher-order functions.">
-  <title>Employee Directory | JavaScript Practice</title>
+  <meta name="theme-color" content="#f4f8ff">
+  <meta name="description" content="Explore the employee directory, filter records by name, and sort by age or salary.">
+  <title>Employee Directory | People at a glance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="container">
-    <header class="intro">
-      <span class="eyebrow">JavaScript practice</span>
-      <h1>Employee Directory</h1>
-      <p>View employee records and practise filtering arrays with JavaScript.</p>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="People Directory home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="10" cy="7.5" r="3.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M16 4.5a3.5 3.5 0 0 1 0 6.8M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>People<span class="brand-light">Directory</span></span>
+      </a>
+      <span class="topbar-label"><span class="status-dot"></span> Employee workspace</span>
     </header>
-      <div class="filters">
-        <div class="field">
-          <label for="firstNameFilter">Filter by first name</label>
-          <input id="firstNameFilter" type="search" placeholder="e.g. John" autocomplete="off">
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">PEOPLE &amp; ORGANISATION</span>
+          <h1>Good work starts<br><span>with great people.</span></h1>
+          <p>A clear view of your team. Find employee records, explore the details, and organise the list in seconds.</p>
         </div>
-        <div class="field">
-          <label for="lastNameFilter">Filter by last name</label>
-          <input id="lastNameFilter" type="search" placeholder="e.g. Doe" autocomplete="off">
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-card card-back"></div>
+          <div class="art-card card-front">
+            <div class="avatar-row"><span class="avatar avatar-a">JD</span><span class="avatar avatar-b">JS</span><span class="avatar avatar-c">BW</span><span class="avatar-more">+6</span></div>
+            <span class="art-caption">A team that makes it happen</span>
+            <div class="art-lines"><i></i><i></i><i></i></div>
+          </div>
+          <span class="art-spark spark-one">✦</span>
+          <span class="art-spark spark-two">✧</span>
         </div>
-        <button id="clearFilters" type="button">Clear filters</button>
-      </div>
+      </section>
 
-      <div class="sort-controls">
-        <button id="sortAgeBtn" type="button">Sort by age</button>
-        <button id="sortSalaryBtn" type="button">Sort by salary</button>
-      </div>
+      <section class="panel" aria-labelledby="directory-title">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">TEAM OVERVIEW</span>
+            <h2 id="directory-title">Employee directory</h2>
+            <p>Search by name or sort the records to find what you need.</p>
+          </div>
+          <span class="live"><span class="status-dot"></span> Live directory</span>
+        </div>
 
-      <div class="result-bar" aria-live="polite">
-        <span id="resultMessage">Showing all employees.</span>
-        <span id="employeeCount"></span>
-      </div>
+        <div class="toolbar">
+          <div class="filters">
+            <div class="field">
+              <label for="firstNameFilter">First name</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16 16 4 4" /></svg>
+                <input id="firstNameFilter" type="search" placeholder="Search first name" autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label for="lastNameFilter">Last name</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16 16 4 4" /></svg>
+                <input id="lastNameFilter" type="search" placeholder="Search last name" autocomplete="off">
+              </div>
+            </div>
+            <button id="clearFilters" class="button button-quiet" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>
+              Clear filters
+            </button>
+          </div>
 
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>S/N</th>
-              <th>First name</th>
-              <th>Last name</th>
-              <th>Email</th>
-              <th>Age</th>
-              <th>Salary</th>
-            </tr>
-          </thead>
-          <tbody id="display"></tbody>
-        </table>
-      </div>
-    </section>
-    <p class="note">This page uses JavaScript array methods to filter employee records and display the results in the browser.</p>
-  </main>
+          <div class="sort-row">
+            <span class="sort-label">SORT BY</span>
+            <div class="sort-controls">
+              <button id="sortAgeBtn" class="button button-sort" type="button">
+                Age <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+              </button>
+              <button id="sortSalaryBtn" class="button button-sort" type="button">
+                Salary <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+              </button>
+            </div>
+            <span class="sort-hint">Select again to reverse order</span>
+          </div>
+        </div>
+
+        <div class="result-bar" aria-live="polite">
+          <div class="result-copy">
+            <span class="result-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.5a3.5 3.5 0 0 1 0 6.8M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35"/></svg>
+            </span>
+            <span id="employeeCount"></span>
+          </div>
+          <span id="resultMessage"></span>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">First name</th>
+                <th scope="col">Last name</th>
+                <th scope="col">Email address</th>
+                <th scope="col">Age</th>
+                <th scope="col">Salary</th>
+              </tr>
+            </thead>
+            <tbody id="display"></tbody>
+          </table>
+        </div>
+        <div class="table-foot">
+          <span><span class="status-dot"></span> Directory data is up to date</span>
+          <span>Employee records <b>·</b> Private workspace demo</span>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>PEOPLE DIRECTORY <span class="footer-separator">/</span> JAVASCRIPT PRACTICE</span>
+        <span>Built to make team information easier to explore.</span>
+      </footer>
+    </main>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>
