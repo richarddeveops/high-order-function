@@ -55,7 +55,7 @@ const filterWorker = () => {
     const lastName = lastNameFilter.value.toLowerCase();
 
     const filteredWorkers = workers.filter((element) => {
-        return element.firstName.toLowerCase().includes(firstName) &&
+        return element.firstName.toLowerCase().includes(firstName) &&   
                element.lastName.toLowerCase().includes(lastName);
     });
 
@@ -79,7 +79,6 @@ clearFilters.onclick = () => {
     displayWorker(workers);
 };
 
-// Initial load
 displayWorker(workers);
 
 /* const workers = [
